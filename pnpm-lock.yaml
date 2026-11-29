@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       home-assistant-javascript-templates:
-        specifier: ^9.0.0
-        version: 9.0.0(get-promisable-result@2.1.0)
+        specifier: ^9.0.1
+        version: 9.0.1(get-promisable-result@2.1.1)
       home-assistant-query-selector:
         specifier: ^7.0.0
-        version: 7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.0))
+        version: 7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.1))
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -711,6 +711,7 @@ packages:
     engines: {node: ^22.20 || ^24.12 || >=25}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -870,66 +871,79 @@ packages:
     resolution: {integrity: sha512-81wiiX3v7aqy+T+bT61TJ78yJjRquqFFTTbAPt08imfQQzkPIW8t6aJbkTagtCCrXMNc9D66+geqlK7ydLPNqA==}
     cpu: [arm]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-arm-musleabihf@4.62.4':
     resolution: {integrity: sha512-9kmDIvNZqdoHOBZgNtpTBeLWYO/LVipM3H/j62P8848/l/VPEQL6N3uxU9pvP1oZAsXyC2MEnFP3ovRjo7WYNQ==}
     cpu: [arm]
     os: [linux]
+    libc: [musl]
 
   '@rollup/rollup-linux-arm64-gnu@4.62.4':
     resolution: {integrity: sha512-CcnXHWnXg69g+DX5VWL3FHts3qMRN2uVEHX+BZvGLdd07/gXkn3ePjYtO1LDJvxkGKVHMclKBRa1QUTH+6toYQ==}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-musl@4.62.4':
     resolution: {integrity: sha512-iFOibiHnTRuhrWLlRsOQFdZJJIa7S8OwkneJr4ocALP16u5yk6lWLINFwhHaEqBFMsKDUZofLkGos7+CPzGB3g==}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@rollup/rollup-linux-loong64-gnu@4.62.4':
     resolution: {integrity: sha512-XnWYMI7euHlb5a871xPja+Gm7DRCFU+FGRrtS2sMq9N8FvqtpagUy6gD4YOemC5MRk9xbh8+jYMEJbigFQwsgA==}
     cpu: [loong64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-musl@4.62.4':
     resolution: {integrity: sha512-qGDAlO0U8xedCcsdRm9oaoQY8DAx/QT7uIxJWhCdx0ceIWX783UC9QSYkdpzAe29wNiVfp24+bZdQmn49o45SQ==}
     cpu: [loong64]
     os: [linux]
+    libc: [musl]
 
   '@rollup/rollup-linux-ppc64-gnu@4.62.4':
     resolution: {integrity: sha512-ru4H6ezD7ysA5EiEK6qkkaEb4modH8CTej6kUy/gQi20u3kB3G7Zn8snXXkeJSCOFKG/rbPPtM/+9Wgas1961w==}
     cpu: [ppc64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-ppc64-musl@4.62.4':
     resolution: {integrity: sha512-2W4MO5WQVJnbJaZdvDb9rhBDuFU1nKIepPFpJUBsTh2k1YY2g+ODViaWuyOAjQ5cOP7NvrvLzt3wvHOoiAvc7w==}
     cpu: [ppc64]
     os: [linux]
+    libc: [musl]
 
   '@rollup/rollup-linux-riscv64-gnu@4.62.4':
     resolution: {integrity: sha512-+fxjfuoAmVMCYV5QyjoIpu0cp5DOiOTeqYFk1AVaxGr+/ravWLX89XfQmptsoWcaVy/TGf2hexzbUOrCQIL1CQ==}
     cpu: [riscv64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-riscv64-musl@4.62.4':
     resolution: {integrity: sha512-jTn8JfHGL4djjFxPuM06LmNUJDsst2jeVlsd9OmIH6zc5sC9K6rIuO4YajXatLUpBmBKl6b35ro1QZocLi+tcA==}
     cpu: [riscv64]
     os: [linux]
+    libc: [musl]
 
   '@rollup/rollup-linux-s390x-gnu@4.62.4':
     resolution: {integrity: sha512-oCJCJL4pXsoDcP2QZ+JVlPTIRc6266zsIaeJJsWImmF7HO0W8nb6HuSgZlMWxJwaPf8ehbSw8yo0EUw925hKsA==}
     cpu: [s390x]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-x64-gnu@4.62.4':
     resolution: {integrity: sha512-W69hukhZ3KKNRCaMIEzKvcFye42hh0FE1+YoYaf5+Ikacuftoco6yO/xouz0hc5d5W/s3yBro5jRiuEE/Q5vUw==}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-x64-musl@4.62.4':
     resolution: {integrity: sha512-qiXbGG2jkjXhzXpsFZSR2Xpb8DN/UaxYsbb/STbuR/6fpaDgRmmaq1B/LmtF2wQFOFOSsK2jdE0RZ3a0zHn4QA==}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@rollup/rollup-openbsd-x64@4.62.4':
     resolution: {integrity: sha512-nWeM//hxv8mIo6jD7Hu4o48DVmV9pbV6gsKaWU+4NFyqHoPKwrkRiZGLKUhOBk8qNmDmpwFtPKg80Bo/Tn4xiQ==}
@@ -1385,8 +1399,8 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  get-promisable-result@2.1.0:
-    resolution: {integrity: sha512-r5wklp/XnLxMhjCZxD7/5Jo6drLivLTRqNPC7+r+4FsW4ovOPvgZwednygqKoWUgts1RRHNU9OUorVR2wl9XLQ==}
+  get-promisable-result@2.1.1:
+    resolution: {integrity: sha512-0ttkTa0pmAq5p0+/UajXVnUXp03JuU0UMLLhRdNn0nj/s/t5hEfZbalg6rv2dx8PsBuuyrkeuSpxR4RZ3JzkKQ==}
 
   glob-parent@6.0.2:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
@@ -1408,10 +1422,10 @@ packages:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
 
-  home-assistant-javascript-templates@9.0.0:
-    resolution: {integrity: sha512-eWfG2NHCoRWcL4WiAMR4D6rMCdVkAhRXcM67Y9GlCEV8fWpir4644AZhVNE03DOsF5KV5P/vzeMWsEBmRTAENA==}
+  home-assistant-javascript-templates@9.0.1:
+    resolution: {integrity: sha512-xTlKR0f8HJj9kSlsZd9uJm+MfGlJtUfQ3q6HkLUU3cMLae45R133DeNtv7WGutKCu1wUxpCrTdL23cLepP0JLw==}
     peerDependencies:
-      get-promisable-result: ^2.1.0
+      get-promisable-result: ^2.1.1
 
   home-assistant-query-selector@7.0.0:
     resolution: {integrity: sha512-YYp71/DUESDAnV1oYajxAmO5KaKRn5Ky9zLwqF9j2/B1xMJt+kO53+RDw0W69hGH+3BRnJEWTd9ZqSqurIX9QQ==}
@@ -3277,7 +3291,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  get-promisable-result@2.1.0: {}
+  get-promisable-result@2.1.1: {}
 
   glob-parent@6.0.2:
     dependencies:
@@ -3293,13 +3307,13 @@ snapshots:
     dependencies:
       hookified: 1.15.1
 
-  home-assistant-javascript-templates@9.0.0(get-promisable-result@2.1.0):
+  home-assistant-javascript-templates@9.0.1(get-promisable-result@2.1.1):
     dependencies:
-      get-promisable-result: 2.1.0
+      get-promisable-result: 2.1.1
 
-  home-assistant-query-selector@7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.0)):
+  home-assistant-query-selector@7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.1)):
     dependencies:
-      shadow-dom-selector: 6.2.3(get-promisable-result@2.1.0)
+      shadow-dom-selector: 6.2.3(get-promisable-result@2.1.1)
 
   hookified@1.15.1: {}
 
@@ -3834,9 +3848,9 @@ snapshots:
 
   semver@7.8.5: {}
 
-  shadow-dom-selector@6.2.3(get-promisable-result@2.1.0):
+  shadow-dom-selector@6.2.3(get-promisable-result@2.1.1):
     dependencies:
-      get-promisable-result: 2.1.0
+      get-promisable-result: 2.1.1
 
   sharp@0.35.5:
     dependencies:
