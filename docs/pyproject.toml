@@ -1,0 +1,8 @@
+[project]
+name = "expander-card-docs"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["zensical==0.0.52"]
+
+[tool.uv]
+package = false
