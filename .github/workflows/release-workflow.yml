@@ -14,15 +14,10 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
-        
+
 jobs:
   gh_tagged_release:
     name: Create tagged release
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
 
     steps:
@@ -52,19 +47,6 @@ jobs:
 
       - name: Build Project
         run: pnpm run build
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d #v6.0.0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 #7.1.0
-        with:
-          python-version: '3.12'
-      - run: "pip install --only-binary :all: zensical==0.0.52"
-        working-directory: docs
-      - run: zensical build --clean
-        working-directory: docs
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 #5.0.0
-        with:
-          path: docs/site
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 #5.0.1
 
       - name: "Create Github release (full)"
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 #v2
