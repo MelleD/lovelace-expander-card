@@ -50,7 +50,7 @@ jobs:
         run: pnpm run build
 
       - name: "Create Github release (full)"
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 #v2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 #v2
         id: expander_card_release
         with:
           body: "Release version ${{ github.event.inputs.release_version }}."
