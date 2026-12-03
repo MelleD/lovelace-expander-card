@@ -3,6 +3,7 @@
 [![release][release-badge]][release-url]
 ![downloads][downloads-badge]
 ![build][build-badge]
+[![Docs deployment][docs-deployment-badge]][docs-deployment-url]
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=MelleD_lovelace-expander-card&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MelleD_lovelace-expander-card)
 [![PayPal.Me][paypal-me-badge]][paypal-me-url]
 [![BuyMeCoffee][buy-me-a-coffee-shield]][buy-me-a-coffee-url]
@@ -40,6 +41,7 @@ Please ⭐️ or sponsor this repo when you like it.
 [release-badge]: https://img.shields.io/github/v/release/MelleD/lovelace-expander-card?style=flat-square
 [downloads-badge]: https://img.shields.io/github/downloads/MelleD/lovelace-expander-card/total?style=flat-square
 [build-badge]: https://img.shields.io/github/actions/workflow/status/MelleD/lovelace-expander-card/build.yml?branch=main&style=flat-square
+[docs-deployment-badge]: https://img.shields.io/github/deployments/MelleD/lovelace-expander-card/github-pages?label=docs%20deployment&style=flat-square
 [paypal-me-badge]: https://img.shields.io/static/v1.svg?label=%20&message=PayPal.Me&logo=paypal
 [buy-me-a-coffee-shield]: https://img.shields.io/static/v1.svg?label=%20&message=Buy%20me%20a%20coffee&color=6f4e37&logo=buy%20me%20a%20coffee&logoColor=white
 
@@ -49,5 +51,6 @@ Please ⭐️ or sponsor this repo when you like it.
 [home-assistant]: https://www.home-assistant.io/
 [hacs]: https://hacs.xyz
 [release-url]: https://github.com/MelleD/lovelace-expander-card/releases
+[docs-deployment-url]: https://github.com/MelleD/lovelace-expander-card/deployments/github-pages
 [paypal-me-url]: https://www.paypal.me/MelleDennis
 [buy-me-a-coffee-url]: https://www.buymeacoffee.com/melled
