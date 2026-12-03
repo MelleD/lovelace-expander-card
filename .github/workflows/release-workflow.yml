@@ -12,12 +12,13 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   gh_tagged_release:
     name: Create tagged release
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
 
     steps:
@@ -69,3 +70,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           comment-template: |
             Release {release_link} addresses this.
+
+  deploy_docs:
+    name: Publish release documentation
+    needs: gh_tagged_release
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/docs.yml
