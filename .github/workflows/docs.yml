@@ -2,12 +2,14 @@ name: Deploy documentation
 
 on:
   workflow_call:
+  workflow_dispatch:
 
 permissions: {}
 
 jobs:
   build_docs:
     name: Build documentation
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
