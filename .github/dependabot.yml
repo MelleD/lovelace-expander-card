@@ -22,3 +22,9 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+
+  # Enable version updates for documentation dependencies
+  - package-ecosystem: "pip"
+    directory: "/docs"
+    schedule:
+      interval: "daily"
