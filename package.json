@@ -43,7 +43,7 @@
     },
     "dependencies": {
         "home-assistant-javascript-templates": "^9.0.1",
-        "home-assistant-query-selector": "^7.0.0",
+        "home-assistant-query-selector": "^8.0.0",
         "lit": "^3.3.3",
         "svelte": "5.59.2"
     },
