@@ -187,16 +187,16 @@ wheels = [
 
 [[package]]
 name = "ha-testcontainer"
-version = "2.12.0"
+version = "2.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "testcontainers" },
     { name = "websocket-client" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/65/64/3361974fdd135b8860378c47d4d4d7b7d51098e43e92984ca1fa948b221f/ha_testcontainer-2.12.0.tar.gz", hash = "sha256:3f0564ef8313519adc7accab0013b8ce0fdbda0d1df51fd38a58c3a209d2d25f", size = 76114, upload-time = "2026-10-03T02:49:02.308Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7c/e4/0b50343eb214a4aeb11ea7273ad12c89ed4019fc78e61e436aa52644b92a/ha_testcontainer-2.13.0.tar.gz", hash = "sha256:5309a23a00d1d4644757bd59f866524a3b019114a9d5a4f8b7d9a474dbfd63d8", size = 83049, upload-time = "2026-12-02T21:33:57.652Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/1c/1f84d04feb796cd69bd9ae1ff5c2098a9452f6a9d6d568270fcc4d4f5de4/ha_testcontainer-2.12.0-py3-none-any.whl", hash = "sha256:3f9a0455472a7320b13f5d8c5dd0ad6ebc9c5f151e92721c5f59eb296d7f0b50", size = 64328, upload-time = "2026-10-03T02:49:00.998Z" },
+    { url = "https://files.pythonhosted.org/packages/73/28/20688fcf658b5dbc7e6b79571ecd0ef8c8d1cf216ea4b8d8b291606a25df/ha_testcontainer-2.13.0-py3-none-any.whl", hash = "sha256:f2d76e28289ab7e064f6d92dcea26d6a76da5cdcc8f5db53d1d3b271b5cf47e2", size = 68811, upload-time = "2026-12-02T21:33:56.423Z" },
 ]
 
 [package.optional-dependencies]
@@ -241,7 +241,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ha-testcontainer", extras = ["test"], marker = "extra == 'test'", specifier = ">=2.12.0" },
+    { name = "ha-testcontainer", extras = ["test"], marker = "extra == 'test'", specifier = ">=2.13.0" },
     { name = "playwright", marker = "extra == 'test'", specifier = ">=1.65.2" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=9.2.0" },
     { name = "pyyaml", marker = "extra == 'test'", specifier = ">=6.0" },
