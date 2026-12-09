@@ -103,6 +103,12 @@ export const ExpanderCardEditorSchema = [
                                 ...booleanField('animation', 'Enable animation')
                             },
                             {
+                                ...numberField('auto-close', 'Auto-close delay (0 disables)', 's')
+                            },
+                            {
+                                ...booleanField('auto-close-reset-on-interaction', 'Restart auto-close timer on interaction')
+                            },
+                            {
                                 name: 'haptic',
                                 label: 'Haptic feedback',
                                 selector: {

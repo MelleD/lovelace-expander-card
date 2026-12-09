@@ -165,6 +165,43 @@
         setDefaultOpenState();
     });
 
+    const autoCloseActive = $derived(open && !preview && animationState !== 'closing');
+
+    $effect(() => {
+        const card = expanderCard;
+        const delay = (config['auto-close'] ?? 0) * 1000;
+        if (!card || !autoCloseActive || !Number.isFinite(delay) || delay <= 0 || delay > 2_147_483_647) {
+            return;
+        }
+
+        let timer: ReturnType<typeof setTimeout>;
+        const resetTimer = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (card.isConnected && autoCloseActive) {
+                    toggleOpen(false);
+                }
+            }, delay);
+        };
+
+        resetTimer();
+        const activity = config['auto-close-reset-on-interaction'] === true ? new AbortController() : null;
+        if (activity) {
+            for (const event of ['pointerdown', 'pointerup', 'click', 'input', 'keydown', 'wheel', 'scroll']) {
+                card.addEventListener(event, resetTimer, {
+                    capture: true,
+                    passive: true,
+                    signal: activity.signal
+                });
+            }
+        }
+
+        return () => {
+            clearTimeout(timer);
+            activity?.abort();
+        };
+    });
+
     function configTemplate(templateKey: string): ExpanderCardTemplates | undefined {
         const template = config.templates && Array.isArray(config.templates) ?
             config.templates.find((t) => t.template === templateKey) : undefined;
