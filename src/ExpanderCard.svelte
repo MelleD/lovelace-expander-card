@@ -170,9 +170,13 @@
     const autoCloseActive = $derived(open && !preview && animationState !== 'closing');
 
     $effect(() => {
-        const card = expanderCard;
         const delay = (config['auto-close'] ?? defaults['auto-close']) * 1000;
-        if (!card || !autoCloseActive || !Number.isFinite(delay) || delay <= 0 || delay > 2_147_483_647) {
+        if (!Number.isFinite(delay) || delay <= 0 || delay > 2_147_483_647) {
+            return;
+        }
+
+        const card = expanderCard;
+        if (!card || !autoCloseActive) {
             return;
         }
 
