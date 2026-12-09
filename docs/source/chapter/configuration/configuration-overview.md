@@ -10,6 +10,7 @@ All configurations are available for editing in Graphical config editor. Config 
 |expanded :octicons-project-template-24:|boolean|_false_|true\|false|Start expanded|
 |auto-close|number|0|seconds|Automatically close an open card after this delay. Use 0 to disable. The timer only runs outside the dashboard editor preview.|
 |auto-close-reset-on-interaction|boolean|_false_|true\|false|Restart the auto-close timer when a user interacts with the open card. Pointer movement alone does not restart the timer.|
+|auto-close-pause-on-hover|boolean|_false_|true\|false|Keep the card open while the mouse pointer is over it. The full auto-close delay starts when the pointer leaves.|
 |animation|boolean|_true_|true\|false|Should the opening/closing of expander be animated?|
 |haptic|string|_light_|light\|medium\|heavy\|success\|warning\|failure\|selection\|none|Haptic feedback type for Home Assistant Companion app on iOS and Android when expanding/collapsing the card. Set to 'none' to disable haptic feedback.|
 |min-width-expanded|number|0|number|Min screen width (px) to be expanded on start (use with start expanded above)|
