@@ -23,3 +23,12 @@ views:
   - title: Home
     # ... other dashboard "Raw configuration"
 ```
+
+## Auto-close
+
+Open the card's settings and go to **Expander Card Settings → Expander control**.
+
+- Set **Auto-close delay (0 disables)** to the number of seconds before the card closes.
+- Turn on **Restart auto-close timer on interaction** to give users the full delay after each interaction.
+
+Save the card and leave dashboard edit mode to try it. See the [YAML example](examples.md#automatically-close-a-card-after-inactivity).
