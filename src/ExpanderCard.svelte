@@ -20,6 +20,8 @@
             'icon': 'mdi:chevron-down',
             'icon-rotate-degree': '180deg',
             'animation': true,
+            'auto-close': 0,
+            'auto-close-reset-on-interaction': false,
             'haptic': 'light' as const
         };
         import { loadExpanderCardEditor } from './ExpanderCardEditor';
@@ -169,7 +171,7 @@
 
     $effect(() => {
         const card = expanderCard;
-        const delay = (config['auto-close'] ?? 0) * 1000;
+        const delay = (config['auto-close'] ?? defaults['auto-close']) * 1000;
         if (!card || !autoCloseActive || !Number.isFinite(delay) || delay <= 0 || delay > 2_147_483_647) {
             return;
         }
