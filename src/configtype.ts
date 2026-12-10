@@ -36,6 +36,9 @@ export interface ExpanderConfig {
     'child-padding'?: string;
     'child-margin-top'?: string;
     expanded?: boolean;
+    'auto-close'?: number;
+    'auto-close-reset-on-interaction'?: boolean;
+    'auto-close-pause-on-hover'?: boolean;
     'expander-card-background'?: string;
     'expander-card-background-expanded'?: string;
     'header-color'?: string;

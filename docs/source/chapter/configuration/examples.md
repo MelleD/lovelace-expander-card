@@ -1,5 +1,29 @@
 # Examples
 
+## Automatically close a card after inactivity
+
+Set `auto-close` to the delay in seconds. The countdown starts when the card opens, including when it starts expanded. Leave the option unset or set it to `0` to disable the timer.
+
+With `auto-close-reset-on-interaction: true`, actions such as clicking, typing, scrolling, or adjusting a control restart the countdown. Moving the pointer alone leaves it running. With the default value of `false`, interactions do not restart the timer.
+
+Set `auto-close-pause-on-hover: true` to hold the card open while the mouse pointer is over it. The full delay starts again when the pointer leaves. This option is independent of the interaction reset.
+
+This card stays open under the pointer and closes after 30 seconds of inactivity once the pointer is outside:
+
+```yaml
+type: custom:expander-card
+title: Room controls
+auto-close: 30
+auto-close-reset-on-interaction: true
+auto-close-pause-on-hover: true
+cards:
+  - type: entities
+    entities:
+      - light.living_room
+```
+
+Replace `light.living_room` with an entity from your Home Assistant instance. The timer only runs outside the dashboard editor preview.
+
 ## Title card
 
 This is the title card example from the video on the main page, a room card. 

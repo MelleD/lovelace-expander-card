@@ -20,6 +20,9 @@
             'icon': 'mdi:chevron-down',
             'icon-rotate-degree': '180deg',
             'animation': true,
+            'auto-close': 0,
+            'auto-close-reset-on-interaction': false,
+            'auto-close-pause-on-hover': false,
             'haptic': 'light' as const
         };
         import { loadExpanderCardEditor } from './ExpanderCardEditor';
@@ -163,6 +166,68 @@
             return;
         }
         setDefaultOpenState();
+    });
+
+    const autoCloseActive = $derived(open && !preview && animationState !== 'closing');
+
+    $effect(() => {
+        const delay = (config['auto-close'] ?? defaults['auto-close']) * 1000;
+        if (!Number.isFinite(delay) || delay <= 0 || delay > 2_147_483_647) {
+            return;
+        }
+
+        const card = expanderCard;
+        if (!card || !autoCloseActive) {
+            return;
+        }
+
+        const pauseOnHover = config['auto-close-pause-on-hover'] === true;
+        const resetOnInteraction = config['auto-close-reset-on-interaction'] === true;
+        const listeners = pauseOnHover || resetOnInteraction ? new AbortController() : null;
+        let hovering = pauseOnHover && matchMedia('(hover: hover)').matches && card.matches(':hover');
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const resetTimer = () => {
+            clearTimeout(timer);
+            if (hovering) {
+                return;
+            }
+
+            timer = setTimeout(() => {
+                if (card.isConnected && autoCloseActive) {
+                    toggleOpen(false);
+                }
+            }, delay);
+        };
+
+        resetTimer();
+        if (pauseOnHover) {
+            card.addEventListener('pointerenter', (event) => {
+                if (event.pointerType === 'mouse') {
+                    hovering = true;
+                    clearTimeout(timer);
+                }
+            }, { signal: listeners?.signal });
+            card.addEventListener('pointerleave', (event) => {
+                if (event.pointerType === 'mouse') {
+                    hovering = false;
+                    resetTimer();
+                }
+            }, { signal: listeners?.signal });
+        }
+        if (resetOnInteraction) {
+            for (const event of ['pointerdown', 'pointerup', 'click', 'input', 'keydown', 'wheel', 'scroll']) {
+                card.addEventListener(event, resetTimer, {
+                    capture: true,
+                    passive: true,
+                    signal: listeners?.signal
+                });
+            }
+        }
+
+        return () => {
+            clearTimeout(timer);
+            listeners?.abort();
+        };
     });
 
     function configTemplate(templateKey: string): ExpanderCardTemplates | undefined {
