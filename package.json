@@ -31,7 +31,7 @@
         "eslint-plugin-svelte": "^3.24.1",
         "globals": "^17.15.0",
         "postcss-preset-env": "^11.6.3",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "prettier-plugin-svelte": "^4.2.0",
         "svelte": "5.60.2",
         "svelte-check": "^4.7.9",
