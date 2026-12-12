@@ -39,6 +39,12 @@ export enum StyleSchemaTypes {
     Object = 'object'
 }
 
+// Removes a field (by name) from a schema, including nested grids/expandables.
+export const removeSchemaField = (schema: any[], name: string): any[] => // eslint-disable-line @typescript-eslint/no-explicit-any
+    schema
+        .filter((s) => s.name !== name)
+        .map((s) => (Array.isArray(s.schema) ? { ...s, schema: removeSchemaField(s.schema, name) } : s));
+
 export const styleSchemaCSS = { name: 'style', label: 'CSS text', selector: { text: { multiline: true } } };
 export const styleSchemaObject = { name: 'style', label: 'CSS structured object', selector: { object: {} } };
 
@@ -103,13 +109,10 @@ export const ExpanderCardEditorSchema = [
                                 ...booleanField('animation', 'Enable animation')
                             },
                             {
-                                ...numberField('auto-close', 'Auto-close delay (0 disables)', 's')
+                                ...booleanField('close-on-outside-click', 'Close on click outside')
                             },
                             {
-                                ...booleanField('auto-close-reset-on-interaction', 'Restart auto-close timer on interaction')
-                            },
-                            {
-                                ...booleanField('auto-close-pause-on-hover', 'Pause auto-close while the mouse is over the card')
+                                ...booleanField('outside-click-includes-title', 'Click on title-card also closes')
                             },
                             {
                                 name: 'haptic',

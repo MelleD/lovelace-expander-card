@@ -8,10 +8,9 @@ All configurations are available for editing in Graphical config editor. Config 
 |title :octicons-project-template-24:|string|Empty|*|Title (Not displayed if using Title-Card)|
 |icon :octicons-project-template-24:|string|mdi:chevron-down|mdi icon shortcut|Icon in button|
 |expanded :octicons-project-template-24:|boolean|_false_|true\|false|Start expanded|
-|auto-close|number|0|seconds|Automatically close an open card after this delay. Use 0 to disable. The timer only runs outside the dashboard editor preview.|
-|auto-close-reset-on-interaction|boolean|_false_|true\|false|Restart the auto-close timer when a user interacts with the open card. Pointer movement alone does not restart the timer.|
-|auto-close-pause-on-hover|boolean|_false_|true\|false|Keep the card open while the mouse pointer is over it. The full auto-close delay starts when the pointer leaves.|
 |animation|boolean|_true_|true\|false|Should the opening/closing of expander be animated?|
+|close-on-outside-click|boolean|_false_|true\|false|Close the expander when tapping/clicking anywhere except its toggle (expand button, or the title row if `title-card-clickable`), its expanded content and its title-card (see `outside-click-includes-title`). Empty areas of the expander card count as outside. Reacts on touch-down. Taps inside dialogs and Bubble Card pop-ups are ignored. Not applied for users who cannot reopen the expander (button hidden by `show-button-users` and title-card not clickable). Note: an external button toggling this expander via `expander-card-id` will reopen it right after the outside tap closes it.|
+|outside-click-includes-title|boolean|_false_|true\|false|With `close-on-outside-click`, a tap on the title-card also closes the expander. Use for text titles; leave off when the title-card is a button. Ignored when `title-card-clickable` is true.|
 |haptic|string|_light_|light\|medium\|heavy\|success\|warning\|failure\|selection\|none|Haptic feedback type for Home Assistant Companion app on iOS and Android when expanding/collapsing the card. Set to 'none' to disable haptic feedback.|
 |min-width-expanded|number|0|number|Min screen width (px) to be expanded on start (use with start expanded above)|
 |max-width-expanded|number|0|number|Max screen width (px) to be expanded on start (use with start expanded above)|

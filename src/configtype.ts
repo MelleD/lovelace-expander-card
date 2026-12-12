@@ -36,9 +36,6 @@ export interface ExpanderConfig {
     'child-padding'?: string;
     'child-margin-top'?: string;
     expanded?: boolean;
-    'auto-close'?: number;
-    'auto-close-reset-on-interaction'?: boolean;
-    'auto-close-pause-on-hover'?: boolean;
     'expander-card-background'?: string;
     'expander-card-background-expanded'?: string;
     'header-color'?: string;
@@ -53,6 +50,8 @@ export interface ExpanderConfig {
     'show-button-users'?: string[];
     'start-expanded-users'?: string[];
     animation?: boolean;
+    'close-on-outside-click'?: boolean;
+    'outside-click-includes-title'?: boolean;
     haptic?: 'success' | 'warning' | 'failure' | 'light' | 'medium' | 'heavy' | 'selection' | 'none';
     'expander-card-id'?: string;
     style?: string | Record<string, (string | Record<string, string>)[]>;

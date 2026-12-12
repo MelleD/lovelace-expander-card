@@ -20,9 +20,6 @@
             'icon': 'mdi:chevron-down',
             'icon-rotate-degree': '180deg',
             'animation': true,
-            'auto-close': 0,
-            'auto-close-reset-on-interaction': false,
-            'auto-close-pause-on-hover': false,
             'haptic': 'light' as const
         };
         import { loadExpanderCardEditor } from './ExpanderCardEditor';
@@ -84,6 +81,8 @@
     let overlayHeight = $state(0);
     let expanderCard: HTMLElement | null = $state(null);
     let titleCardDiv: HTMLElement | null = $state(null);
+    let titleCardContainer: HTMLElement | null = $state(null);
+    let childrenContainer: HTMLElement | null = $state(null);
     let buttonElement: HTMLElement | null = $state(null);
     let ripple: HaRipple | null = $state(null);
     const templateEvents: Record<string, () => void> = {};
@@ -168,66 +167,54 @@
         setDefaultOpenState();
     });
 
-    const autoCloseActive = $derived(open && !preview && animationState !== 'closing');
+    // Dialogs (HA, custom cards) and Bubble Card pop-ups render outside the card's DOM. Taps inside
+    // them must not close the expander. Same rule as Bubble Card's own outside-click check.
+    const isDialog = (el: EventTarget): el is Element =>
+        el instanceof Element &&
+        (/(^|-)DIALOG(-|$)/.test(el.tagName) ||
+         ['dialog', 'alertdialog'].includes(el.getAttribute('role') ?? '') ||
+         el.classList.contains('bubble-pop-up'));
+
+    // True if el is one of this expander's ancestors, crossing shadow DOM boundaries.
+    // Lets an expander placed inside a dialog/pop-up still close on taps elsewhere in it.
+    function containsHost(el: Element): boolean {
+        let node: Node | null = $host();
+        while (node) {
+            if (node === el) {
+                return true;
+            }
+            node = node.parentNode ?? (node instanceof ShadowRoot ? node.host : null);
+        }
+        return false;
+    }
 
     $effect(() => {
-        const delay = (config['auto-close'] ?? defaults['auto-close']) * 1000;
-        if (!Number.isFinite(delay) || delay <= 0 || delay > 2_147_483_647) {
+        // Close on tap outside. Listener only exists while open. Reacts on touch-down (pointerdown).
+        if (!open || preview || !config['close-on-outside-click']) {
             return;
         }
-
-        const card = expanderCard;
-        if (!card || !autoCloseActive) {
+        // Users who have no way to reopen the expander (button hidden, title not clickable) keep it open.
+        if (!showButtonUsers && !config['title-card-clickable']) {
             return;
         }
-
-        const pauseOnHover = config['auto-close-pause-on-hover'] === true;
-        const resetOnInteraction = config['auto-close-reset-on-interaction'] === true;
-        const listeners = pauseOnHover || resetOnInteraction ? new AbortController() : null;
-        let hovering = pauseOnHover && matchMedia('(hover: hover)').matches && card.matches(':hover');
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const resetTimer = () => {
-            clearTimeout(timer);
-            if (hovering) {
+        const onTap = (event: PointerEvent) => {
+            const path = event.composedPath();
+            // Only these parts count as inside. Everything else (incl. empty card areas) closes.
+            const inside = [
+                getTouchEventElement(), // the card's own toggle element (button or clickable title row)
+                childrenContainer, // expanded content
+                config['outside-click-includes-title'] ? null : titleCardContainer
+            ];
+            if (inside.some((el) => el && path.includes(el))) {
                 return;
             }
-
-            timer = setTimeout(() => {
-                if (card.isConnected && autoCloseActive) {
-                    toggleOpen(false);
-                }
-            }, delay);
-        };
-
-        resetTimer();
-        if (pauseOnHover) {
-            card.addEventListener('pointerenter', (event) => {
-                if (event.pointerType === 'mouse') {
-                    hovering = true;
-                    clearTimeout(timer);
-                }
-            }, { signal: listeners?.signal });
-            card.addEventListener('pointerleave', (event) => {
-                if (event.pointerType === 'mouse') {
-                    hovering = false;
-                    resetTimer();
-                }
-            }, { signal: listeners?.signal });
-        }
-        if (resetOnInteraction) {
-            for (const event of ['pointerdown', 'pointerup', 'click', 'input', 'keydown', 'wheel', 'scroll']) {
-                card.addEventListener(event, resetTimer, {
-                    capture: true,
-                    passive: true,
-                    signal: listeners?.signal
-                });
+            if (path.some((el) => isDialog(el) && !containsHost(el))) {
+                return;
             }
-        }
-
-        return () => {
-            clearTimeout(timer);
-            listeners?.abort();
+            toggleOpen(false);
         };
+        document.addEventListener('pointerdown', onTap, true);
+        return () => document.removeEventListener('pointerdown', onTap, true);
     });
 
     function configTemplate(templateKey: string): ExpanderCardTemplates | undefined {
@@ -644,6 +631,7 @@
             bind:this={titleCardDiv}
             >
             <div id='id2'
+                bind:this={titleCardContainer}
                 class={`title-card-container${open ? ' open' : ' close'}${config.animation ? ' animation ' + animationState : ''}`}
                 style="--title-padding:{config['title-card-padding'] ? config['title-card-padding'] : '0px'};">
                 <Card hass={hass}
@@ -702,6 +690,7 @@
                 --gap:{open && animationState !=='closing' ? config['expanded-gap'] : config.gap};
                 --child-padding:{open && animationState !=='closing' ? config['child-padding'] : '0px'};"
                 class="children-container{open ? ' open' : ' close'}{config.animation ? ' animation ' + animationState : ''}"
+                bind:this={childrenContainer}
             >
                 {#each config.cards as card (card)}
                     <Card hass={hass}
