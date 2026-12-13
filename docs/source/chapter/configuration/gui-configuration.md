@@ -33,3 +33,12 @@ Open the card's settings and go to **Expander Card Settings → Expander control
 - Turn on **Pause auto-close while the mouse is over the card** to keep it open until the pointer leaves and the full delay has elapsed.
 
 Save the card and leave dashboard edit mode to try it. See the [YAML example](examples.md#automatically-close-a-card-after-inactivity).
+
+## Close on click outside
+
+Open the card's settings and go to **Expander Card Settings → Expander control**.
+
+- Turn on **Close on click outside** to close the open card when tapping anywhere except its expand button, its content and its title card.
+- Turn on **Click on title-card also closes** to let a tap on the title card close it too. This toggle appears once **Close on click outside** is on. Use it for text titles; leave it off when the title card is a button.
+
+Save the card and leave dashboard edit mode to try it. See the [YAML example](examples.md#close-the-card-by-tapping-outside-it).

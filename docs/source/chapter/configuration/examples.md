@@ -24,6 +24,29 @@ cards:
 
 Replace `light.living_room` with an entity from your Home Assistant instance. The timer only runs outside the dashboard editor preview.
 
+## Close the card by tapping outside it
+
+Set `close-on-outside-click: true` to close an open card when tapping anywhere outside it. The card closes on touch-down, like a native menu. Its expand button, its content and its title card count as inside. Empty areas of the card count as outside.
+
+Taps inside dialogs and Bubble Card pop-ups opened from the card's content do not close it.
+
+For a text title, add `outside-click-includes-title: true` so a tap on the title also closes the card. Leave it off when the title card is a button, so the button only performs its own action.
+
+```yaml
+type: custom:expander-card
+title-card:
+  type: markdown
+  content: "## Living room"
+close-on-outside-click: true
+outside-click-includes-title: true
+cards:
+  - type: entities
+    entities:
+      - light.living_room
+```
+
+Replace `light.living_room` with an entity from your Home Assistant instance. Closing on outside taps is disabled in the dashboard editor preview.
+
 ## Title card
 
 This is the title card example from the video on the main page, a room card. 
