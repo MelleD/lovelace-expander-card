@@ -48,7 +48,8 @@ def _click_outside(page: Page, card: Locator) -> None:
     """Click a point in the viewport below the card, away from it."""
     box = card.bounding_box()
     viewport = page.viewport_size
-    assert box is not None and viewport is not None
+    assert box is not None
+    assert viewport is not None
     x = box["x"] + box["width"] / 2
     y = min(box["y"] + box["height"] + 100, viewport["height"] - 5)
     page.mouse.click(x, y)
