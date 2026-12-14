@@ -255,11 +255,12 @@
 
     $effect(() => {
         // Close on tap outside. Listener only exists while open. Reacts on touch-down (pointerdown).
-        if (!open || preview || !config['close-on-outside-click']) {
+        // Inactive while closing (animation), so repeated taps don't restart the close or dispatch duplicate events.
+        if (!open || preview || animationState === 'closing' || !config['close-on-outside-click']) {
             return;
         }
-        // Users who have no way to reopen the expander (button hidden, title not clickable) keep it open.
-        if (!showButtonUsers && !config['title-card-clickable']) {
+        // No rendered toggle for this user (e.g. button hidden by show-button-users): they could not reopen it.
+        if (!getTouchEventElement()) {
             return;
         }
         const onTap = (event: PointerEvent) => {
