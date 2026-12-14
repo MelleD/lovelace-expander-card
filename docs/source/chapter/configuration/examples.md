@@ -26,7 +26,7 @@ Replace `light.living_room` with an entity from your Home Assistant instance. Th
 
 ## Close the card by tapping outside it
 
-Set `close-on-outside-click: true` to close an open card when tapping anywhere outside it. The card closes on touch-down, like a native menu. Its expand button, its content and its title card count as inside. Empty areas of the card count as outside.
+Set `close-on-outside-click: true` to close an open card when tapping anywhere outside it. The card closes when the tap is completed, like the browser's native popovers, so scrolling or dragging does not close it. Its expand button, its content and its title card count as inside. Empty areas of the card count as outside.
 
 Taps inside dialogs and Bubble Card pop-ups opened from the card's content do not close it.
 

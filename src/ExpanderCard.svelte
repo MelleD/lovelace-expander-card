@@ -253,8 +253,32 @@
         return false;
     }
 
+    // Outside-tap dismissal follows the HTML popover light-dismiss pattern: a press outside marks a
+    // potential dismissal (pointerdown), and the card closes once that tap completes outside (pointerup).
+    // An action from the same tap that targets this expander (ll-custom) cancels it and runs normally.
+    let pendingDismiss: { pointerId: number; timer?: ReturnType<typeof setTimeout> } | null = null;
+
+    function cancelPendingDismiss() {
+        if (pendingDismiss?.timer) {
+            clearTimeout(pendingDismiss.timer);
+        }
+        pendingDismiss = null;
+    }
+
+    function isOutsideTap(path: EventTarget[]): boolean {
+        // Only these parts count as inside. Everything else (incl. empty card areas) is outside.
+        const inside = [
+            getTouchEventElement(), // the card's own toggle element (button or clickable title row)
+            childrenContainer, // expanded content
+            config['outside-click-includes-title'] ? null : titleCardContainer
+        ];
+        if (inside.some((el) => el && path.includes(el))) {
+            return false;
+        }
+        return !path.some((el) => isDialog(el) && !containsHost(el));
+    }
+
     $effect(() => {
-        // Close on tap outside. Listener only exists while open. Reacts on touch-down (pointerdown).
         // Inactive while closing (animation), so repeated taps don't restart the close or dispatch duplicate events.
         if (!open || preview || animationState === 'closing' || !config['close-on-outside-click']) {
             return;
@@ -263,24 +287,41 @@
         if (!getTouchEventElement()) {
             return;
         }
-        const onTap = (event: PointerEvent) => {
-            const path = event.composedPath();
-            // Only these parts count as inside. Everything else (incl. empty card areas) closes.
-            const inside = [
-                getTouchEventElement(), // the card's own toggle element (button or clickable title row)
-                childrenContainer, // expanded content
-                config['outside-click-includes-title'] ? null : titleCardContainer
-            ];
-            if (inside.some((el) => el && path.includes(el))) {
-                return;
+        const onPointerDown = (event: PointerEvent) => {
+            cancelPendingDismiss();
+            if (isOutsideTap(event.composedPath())) {
+                pendingDismiss = { pointerId: event.pointerId };
             }
-            if (path.some((el) => isDialog(el) && !containsHost(el))) {
-                return;
-            }
-            toggleOpen(false);
         };
-        document.addEventListener('pointerdown', onTap, true);
-        return () => document.removeEventListener('pointerdown', onTap, true);
+        const onPointerUp = (event: PointerEvent) => {
+            if (!pendingDismiss || pendingDismiss.pointerId !== event.pointerId || pendingDismiss.timer) {
+                return;
+            }
+            if (!isOutsideTap(event.composedPath())) {
+                cancelPendingDismiss();
+                return;
+            }
+            // Close after the tap's own handlers have run (Home Assistant fires tap actions on touchend/click).
+            pendingDismiss.timer = setTimeout(() => {
+                pendingDismiss = null;
+                toggleOpen(false);
+            }, 0);
+        };
+        const onPointerCancel = (event: PointerEvent) => {
+            // A scroll or drag that started outside doesn't close the card.
+            if (pendingDismiss?.pointerId === event.pointerId) {
+                cancelPendingDismiss();
+            }
+        };
+        const listeners = new AbortController();
+        const options = { capture: true, signal: listeners.signal };
+        document.addEventListener('pointerdown', onPointerDown, options);
+        document.addEventListener('pointerup', onPointerUp, options);
+        document.addEventListener('pointercancel', onPointerCancel, options);
+        return () => {
+            listeners.abort();
+            cancelPendingDismiss();
+        };
     });
 
     function configTemplate(templateKey: string): ExpanderCardTemplates | undefined {
@@ -414,6 +455,8 @@
     function handleLlCustomEvent(event: Event) {
         const data: ExpanderCardLlCustomEventDetail = (event as CustomEvent).detail?.['expander-card']?.data;
         if (data?.['expander-card-id'] && data['expander-card-id'] === config['expander-card-id']) {
+            // An action for this expander from the tap that would dismiss it wins over the dismissal.
+            cancelPendingDismiss();
             if (data.action === 'open' && !open) {
                 toggleOpen(true);
                 return;
