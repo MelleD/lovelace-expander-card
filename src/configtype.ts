@@ -53,6 +53,8 @@ export interface ExpanderConfig {
     'show-button-users'?: string[];
     'start-expanded-users'?: string[];
     animation?: boolean;
+    'close-on-outside-click'?: boolean;
+    'outside-click-includes-title'?: boolean;
     haptic?: 'success' | 'warning' | 'failure' | 'light' | 'medium' | 'heavy' | 'selection' | 'none';
     'expander-card-id'?: string;
     style?: string | Record<string, (string | Record<string, string>)[]>;

@@ -1,7 +1,10 @@
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { ExpanderCardEditorNulls, ExpanderCardEditorSchema, expanderCardEditorTemplates, styleSchemaCSS, styleSchemaObject, StyleSchemaTypes } from './editortype';
+import {
+    ExpanderCardEditorNulls, ExpanderCardEditorSchema, expanderCardEditorTemplates,
+    removeSchemaField, styleSchemaCSS, styleSchemaObject, StyleSchemaTypes
+} from './editortype';
 import { showTitleCardEditFormDialog, TitleCardEditFormParams } from './title-card/showTitleCardEditForm';
 import { HomeAssistantUser } from './types';
 
@@ -70,6 +73,10 @@ const loader = async (): Promise<any> => {
             const styleSchema = styleSchemaType === StyleSchemaTypes.CSS ? JSON.stringify(styleSchemaCSS) : JSON.stringify(styleSchemaObject);
             populatedSchemaJSON = populatedSchemaJSON.replace(/"\[\[style\]\]"/g, styleSchema); // NOSONAR es2019
             const populatedSchema = JSON.parse(populatedSchemaJSON);
+            // only show 'outside-click-includes-title' when 'close-on-outside-click' is enabled
+            if (!this._config['close-on-outside-click']) {
+                return removeSchemaField(populatedSchema, 'outside-click-includes-title');
+            }
             return populatedSchema;
         }
 

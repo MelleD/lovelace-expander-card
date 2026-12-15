@@ -84,6 +84,8 @@
     let overlayHeight = $state(0);
     let expanderCard: HTMLElement | null = $state(null);
     let titleCardDiv: HTMLElement | null = $state(null);
+    let titleCardContainer: HTMLElement | null = $state(null);
+    let childrenContainer: HTMLElement | null = $state(null);
     let buttonElement: HTMLElement | null = $state(null);
     let ripple: HaRipple | null = $state(null);
     const templateEvents: Record<string, () => void> = {};
@@ -230,6 +232,98 @@
         };
     });
 
+    // Dialogs (HA, custom cards) and Bubble Card pop-ups render outside the card's DOM. Taps inside
+    // them must not close the expander. Same rule as Bubble Card's own outside-click check.
+    const isDialog = (el: EventTarget): el is Element =>
+        el instanceof Element &&
+        (/(^|-)DIALOG(-|$)/.test(el.tagName) ||
+         ['dialog', 'alertdialog'].includes(el.getAttribute('role') ?? '') ||
+         el.classList.contains('bubble-pop-up'));
+
+    // True if el is one of this expander's ancestors, crossing shadow DOM boundaries.
+    // Lets an expander placed inside a dialog/pop-up still close on taps elsewhere in it.
+    function containsHost(el: Element): boolean {
+        let node: Node | null = $host();
+        while (node) {
+            if (node === el) {
+                return true;
+            }
+            node = node.parentNode ?? (node instanceof ShadowRoot ? node.host : null);
+        }
+        return false;
+    }
+
+    // Outside-tap dismissal follows the HTML popover light-dismiss pattern: a press outside marks a
+    // potential dismissal (pointerdown), and the card closes once that tap completes outside (pointerup).
+    // An action from the same tap that targets this expander (ll-custom) cancels it and runs normally.
+    let pendingDismiss: { pointerId: number; timer?: ReturnType<typeof setTimeout> } | null = null;
+
+    function cancelPendingDismiss() {
+        if (pendingDismiss?.timer) {
+            clearTimeout(pendingDismiss.timer);
+        }
+        pendingDismiss = null;
+    }
+
+    function isOutsideTap(path: EventTarget[]): boolean {
+        // Only these parts count as inside. Everything else (incl. empty card areas) is outside.
+        const inside = [
+            getTouchEventElement(), // the card's own toggle element (button or clickable title row)
+            childrenContainer, // expanded content
+            config['outside-click-includes-title'] ? null : titleCardContainer
+        ];
+        if (inside.some((el) => el && path.includes(el))) {
+            return false;
+        }
+        return !path.some((el) => isDialog(el) && !containsHost(el));
+    }
+
+    $effect(() => {
+        // Inactive while closing (animation), so repeated taps don't restart the close or dispatch duplicate events.
+        if (!open || preview || animationState === 'closing' || !config['close-on-outside-click']) {
+            return;
+        }
+        // No rendered toggle for this user (e.g. button hidden by show-button-users): they could not reopen it.
+        if (!getTouchEventElement()) {
+            return;
+        }
+        const onPointerDown = (event: PointerEvent) => {
+            cancelPendingDismiss();
+            if (isOutsideTap(event.composedPath())) {
+                pendingDismiss = { pointerId: event.pointerId };
+            }
+        };
+        const onPointerUp = (event: PointerEvent) => {
+            if (!pendingDismiss || pendingDismiss.pointerId !== event.pointerId || pendingDismiss.timer) {
+                return;
+            }
+            if (!isOutsideTap(event.composedPath())) {
+                cancelPendingDismiss();
+                return;
+            }
+            // Close after the tap's own handlers have run (Home Assistant fires tap actions on touchend/click).
+            pendingDismiss.timer = setTimeout(() => {
+                pendingDismiss = null;
+                toggleOpen(false);
+            }, 0);
+        };
+        const onPointerCancel = (event: PointerEvent) => {
+            // A scroll or drag that started outside doesn't close the card.
+            if (pendingDismiss?.pointerId === event.pointerId) {
+                cancelPendingDismiss();
+            }
+        };
+        const listeners = new AbortController();
+        const options = { capture: true, signal: listeners.signal };
+        document.addEventListener('pointerdown', onPointerDown, options);
+        document.addEventListener('pointerup', onPointerUp, options);
+        document.addEventListener('pointercancel', onPointerCancel, options);
+        return () => {
+            listeners.abort();
+            cancelPendingDismiss();
+        };
+    });
+
     function configTemplate(templateKey: string): ExpanderCardTemplates | undefined {
         const template = config.templates && Array.isArray(config.templates) ?
             config.templates.find((t) => t.template === templateKey) : undefined;
@@ -361,6 +455,8 @@
     function handleLlCustomEvent(event: Event) {
         const data: ExpanderCardLlCustomEventDetail = (event as CustomEvent).detail?.['expander-card']?.data;
         if (data?.['expander-card-id'] && data['expander-card-id'] === config['expander-card-id']) {
+            // An action for this expander from the tap that would dismiss it wins over the dismissal.
+            cancelPendingDismiss();
             if (data.action === 'open' && !open) {
                 toggleOpen(true);
                 return;
@@ -644,6 +740,7 @@
             bind:this={titleCardDiv}
             >
             <div id='id2'
+                bind:this={titleCardContainer}
                 class={`title-card-container${open ? ' open' : ' close'}${config.animation ? ' animation ' + animationState : ''}`}
                 style="--title-padding:{config['title-card-padding'] ? config['title-card-padding'] : '0px'};">
                 <Card hass={hass}
@@ -702,6 +799,7 @@
                 --gap:{open && animationState !=='closing' ? config['expanded-gap'] : config.gap};
                 --child-padding:{open && animationState !=='closing' ? config['child-padding'] : '0px'};"
                 class="children-container{open ? ' open' : ' close'}{config.animation ? ' animation ' + animationState : ''}"
+                bind:this={childrenContainer}
             >
                 {#each config.cards as card (card)}
                     <Card hass={hass}
