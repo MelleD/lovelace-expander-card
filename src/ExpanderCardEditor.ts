@@ -47,6 +47,16 @@ const loader = async (): Promise<any> => {
         public constructor() {
             super();
             this._users = users;
+
+            // Newer stack editors obtain form callbacks from _translations instead
+            // of _computeLabelCallback. Preserve their other translation callbacks.
+            if (typeof this._translations === 'function') {
+                const translations = this._translations;
+                this._translations = (...args: any[]) => ({
+                    ...translations.apply(this, args),
+                    computeLabel: this._computeLabelCallback
+                });
+            }
         }
 
         // override setConfig to store config only and not assert stack editor config
@@ -123,7 +133,7 @@ const loader = async (): Promise<any> => {
             }
         };
 
-        // override _computeLabelCallback to show label or name
+        // Older stack editors use this callback directly.
         public _computeLabelCallback = (item: any): string => item.label ?? item.name ?? '';
 
         // override _valueChanged to remove null values from config before storing and firing event
